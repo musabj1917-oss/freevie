@@ -80,7 +80,7 @@ export const api = {
   home: () => request<HomeData>('/api/home', { timeoutMs: 60000 }),
   titles: (params: { q?: string; genre?: string; sort?: string; limit?: number; offset?: number } = {}) =>
     request<TitlesResponse>(`/api/titles${queryString(params)}`, { timeoutMs: 45000 }),
-  title: (id: string | number) => request<{ ok: boolean; title: Title }>(`/api/titles/${encodeURIComponent(String(id))}`),
+  title: (id: string | number) => request<{ ok: boolean; title: Title }>(`/api/titles${queryString({ id: String(id) })}`),
   createTitle: (token: string, input: CreateTitleInput) =>
     request<{ ok: boolean; title: Title }>('/api/titles', { method: 'POST', body: input, token }),
   settings: () => request<{ ok: boolean; settings: Settings; hostConfigured: boolean }>('/api/settings'),
@@ -100,7 +100,7 @@ export const api = {
   room: (code: string, memberId?: string) =>
     request<{ ok: boolean; room: Room }>(`/api/rooms/${encodeURIComponent(code)}${queryString({ memberId })}`),
   joinRoom: (code: string, memberId: string, name: string, token?: string | null) =>
-    request<{ ok: boolean; room: Room }>(`/api/rooms/${encodeURIComponent(code)}/join`, {
+    request<{ ok: boolean; room: Room }>(`/api/rooms/${encodeURIComponent(code)}`, {
       method: 'POST',
       body: { memberId, name },
       token,
@@ -110,13 +110,13 @@ export const api = {
     body: { memberId: string; action: string; value?: number | string; ready?: boolean },
     token?: string | null
   ) =>
-    request<{ ok: boolean; room: Room }>(`/api/rooms/${encodeURIComponent(code)}/action`, {
+    request<{ ok: boolean; room: Room }>(`/api/rooms/${encodeURIComponent(code)}`, {
       method: 'POST',
       body,
       token,
     }),
   leaveRoom: (code: string, memberId: string) =>
-    request<{ ok: boolean; room: Room }>(`/api/rooms/${encodeURIComponent(code)}/leave`, {
+    request<{ ok: boolean; room: Room }>(`/api/rooms/${encodeURIComponent(code)}`, {
       method: 'POST',
       body: { memberId },
     }),

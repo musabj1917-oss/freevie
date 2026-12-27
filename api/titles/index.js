@@ -1,7 +1,7 @@
 'use strict';
 
 const { sendJson, sendOptions, getQuery, readJson } = require('../../lib/http');
-const { listTitles, query, mapTitle } = require('../../lib/db');
+const { listTitles, getTitle, query, mapTitle } = require('../../lib/db');
 const { bootstrapIfEmpty } = require('../../lib/discovery');
 const { requireHost } = require('../../lib/auth');
 
@@ -67,6 +67,12 @@ module.exports = async function handler(req, res) {
     if (req.method === 'POST') return await createTitle(req, res);
     if (req.method !== 'GET') return sendJson(res, 405, { error: 'Method not allowed.' });
     const params = getQuery(req);
+    const id = params.get('id');
+    if (id) {
+      const title = await getTitle(id);
+      if (!title) return sendJson(res, 404, { error: 'Title not found.' });
+      return sendJson(res, 200, { ok: true, title });
+    }
     await bootstrapIfEmpty();
     const result = await listTitles({
       q: params.get('q') || '',
