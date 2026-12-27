@@ -257,7 +257,6 @@ export default function WatchScreen() {
                                 setSelectedId(title.id);
                                 setHostError('');
                               }}
-                              showMeta={false}
                             />
                           ))}
                         </ScrollView>

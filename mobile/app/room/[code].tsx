@@ -901,7 +901,7 @@ export default function RoomScreen() {
                     </View>
                     <Text style={styles.memberPillText} numberOfLines={1}>
                       {member.name}
-                      {member.isHost ? ' · host' : ''}
+                      {member.isHost && member.name.toLowerCase() !== 'host' ? ' · host' : ''}
                     </Text>
                   </View>
                 ))}
