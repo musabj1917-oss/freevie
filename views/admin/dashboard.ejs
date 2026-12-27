@@ -1,0 +1,103 @@
+<%- include('../partials/header') %>
+
+<section class="admin-page">
+  <div class="container">
+    <%- include('../partials/admin-nav') %>
+    <%- include('../partials/flash') %>
+
+    <div class="admin-head">
+      <div>
+        <span class="eyebrow">Overview</span>
+        <h1>Dashboard</h1>
+        <p class="muted">Manage what people see on <%= siteName %>.</p>
+      </div>
+      <div class="admin-head-actions">
+        <a class="btn btn-primary" href="/admin/titles/new">+ Add title</a>
+        <a class="btn btn-ghost" href="/admin/import">Import from TMDB</a>
+      </div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span>Total titles</span>
+        <strong><%= stats.total %></strong>
+      </div>
+      <div class="stat-card">
+        <span>Movies</span>
+        <strong><%= stats.movie %></strong>
+      </div>
+      <div class="stat-card">
+        <span>TV shows</span>
+        <strong><%= stats.tv %></strong>
+      </div>
+      <div class="stat-card">
+        <span>Featured</span>
+        <strong><%= stats.featured %></strong>
+      </div>
+    </div>
+
+    <div class="admin-columns">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Configuration status</h2>
+          <a class="see-all" href="/admin/settings">Edit settings →</a>
+        </div>
+        <ul class="check-list">
+          <li class="<%= settings.movie_embed_template ? 'ok' : 'warn' %>">
+            <span class="dot"></span> Movie embed template
+            <strong><%= settings.movie_embed_template ? 'Configured' : 'Not set' %></strong>
+          </li>
+          <li class="<%= settings.tv_embed_template || tvDerived ? 'ok' : 'warn' %>">
+            <span class="dot"></span> TV embed template
+            <strong><%= settings.tv_embed_template ? 'Configured' : (tvDerived ? 'Auto from movie template' : 'Not set') %></strong>
+          </li>
+          <li class="<%= settings.tmdb_api_key ? 'ok' : 'warn' %>">
+            <span class="dot"></span> TMDB API key
+            <strong><%= settings.tmdb_api_key ? 'Configured' : 'Not set' %></strong>
+          </li>
+          <li class="<%= usesDefaultPassword ? 'warn' : 'ok' %>">
+            <span class="dot"></span> Admin password
+            <strong><%= usesDefaultPassword ? 'Default (admin123)' : 'Set via environment' %></strong>
+          </li>
+        </ul>
+        <% if (!settings.movie_embed_template && !settings.tv_embed_template) { %>
+          <div class="notice">
+            Add an embed URL template in Settings to enable playback. Templates support
+            <code>{id}</code>, <code>{season}</code> and <code>{episode}</code>.
+          </div>
+        <% } %>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Recently added</h2>
+          <a class="see-all" href="/admin/titles">View library →</a>
+        </div>
+        <% if (recent.length) { %>
+          <ul class="recent-list">
+            <% recent.forEach(function (t) { %>
+              <li>
+                <a href="/title/<%= t.id %>" class="recent-thumb" aria-hidden="true" tabindex="-1">
+                  <% if (t.poster_url) { %>
+                    <img src="<%= t.poster_url %>" alt="">
+                  <% } else { %>
+                    <span class="poster-fallback" style="<%= posterStyle(t) %>"><%= initials(t.title) %></span>
+                  <% } %>
+                </a>
+                <div class="recent-info">
+                  <a href="/title/<%= t.id %>"><strong><%= t.title %></strong></a>
+                  <span><%= typeLabel(t.type) %> · <%= yearText(t) %></span>
+                </div>
+                <a class="mini-btn" href="/admin/titles/<%= t.id %>/edit">Edit</a>
+              </li>
+            <% }); %>
+          </ul>
+        <% } else { %>
+          <p class="muted">No titles yet. Add one manually or import from TMDB.</p>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

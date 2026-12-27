@@ -1,0 +1,107 @@
+<%- include('../partials/header') %>
+
+<section class="admin-page">
+  <div class="container">
+    <%- include('../partials/admin-nav') %>
+    <%- include('../partials/flash') %>
+
+    <div class="admin-head">
+      <div>
+        <span class="eyebrow">Catalog</span>
+        <h1>Library</h1>
+        <p class="muted"><%= items.length %> title<%= items.length === 1 ? '' : 's' %> shown</p>
+      </div>
+      <div class="admin-head-actions">
+        <a class="btn btn-primary" href="/admin/titles/new">+ Add title</a>
+        <a class="btn btn-ghost" href="/admin/import">Import from TMDB</a>
+      </div>
+    </div>
+
+    <form class="filters filters--admin" method="get" action="/admin/titles">
+      <div class="filter-field filter-search">
+        <label for="admin-q">Search</label>
+        <input id="admin-q" type="search" name="q" value="<%= q %>" placeholder="Title, genre or external id">
+      </div>
+      <div class="filter-field">
+        <label for="admin-type">Type</label>
+        <select id="admin-type" name="type" data-autosubmit>
+          <option value="all" <%= type === 'all' ? 'selected' : '' %>>All</option>
+          <option value="movie" <%= type === 'movie' ? 'selected' : '' %>>Movies</option>
+          <option value="tv" <%= type === 'tv' ? 'selected' : '' %>>TV Shows</option>
+        </select>
+      </div>
+      <button class="btn btn-primary filter-submit" type="submit">Filter</button>
+    </form>
+
+    <% if (items.length) { %>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Type</th>
+              <th>External ID</th>
+              <th>Year</th>
+              <th>Rating</th>
+              <th>Featured</th>
+              <th class="cell-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% items.forEach(function (t) { %>
+              <tr>
+                <td>
+                  <div class="table-title">
+                    <span class="table-thumb">
+                      <% if (t.poster_url) { %>
+                        <img src="<%= t.poster_url %>" alt="">
+                      <% } else { %>
+                        <span class="poster-fallback" style="<%= posterStyle(t) %>"><%= initials(t.title) %></span>
+                      <% } %>
+                    </span>
+                    <div>
+                      <a href="/title/<%= t.id %>"><strong><%= t.title %></strong></a>
+                      <span class="muted"><%= t.genres || '—' %></span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="tag"><%= t.type === 'tv' ? 'TV' : 'Movie' %></span></td>
+                <td><code><%= t.external_id %></code></td>
+                <td><%= yearText(t) %></td>
+                <td><%= ratingText(t) %></td>
+                <td>
+                  <% if (t.featured) { %>
+                    <span class="badge badge-feature">Featured</span>
+                  <% } else { %>
+                    <span class="muted">—</span>
+                  <% } %>
+                </td>
+                <td class="cell-actions">
+                  <a class="mini-btn" href="/admin/titles/<%= t.id %>/edit">Edit</a>
+                  <a class="mini-btn" href="<%= watchBase(t) %>" target="_blank" rel="noopener">Play</a>
+                  <form method="post" action="/admin/titles/<%= t.id %>/feature" class="inline-form">
+                    <button class="mini-btn" type="submit"><%= t.featured ? 'Unfeature' : 'Feature' %></button>
+                  </form>
+                  <form method="post" action="/admin/titles/<%= t.id %>/delete" class="inline-form" data-confirm="Delete &quot;<%= t.title %>&quot;? This cannot be undone.">
+                    <button class="mini-btn mini-btn-danger" type="submit">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    <% } else { %>
+      <div class="empty-state">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        </div>
+        <h2>No titles match</h2>
+        <p>Try clearing the filters or add a new title.</p>
+        <a class="btn btn-ghost" href="/admin/titles">Clear filters</a>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,24 @@
+{
+  "name": "freevie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Freevie — movie and TV discovery app with an admin-configurable embed player",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "start:prod": "NODE_ENV=production node --env-file-if-exists=.env server.js",
+    "db:setup": "node --env-file-if-exists=.env scripts/setup-db.js",
+    "discover": "node --env-file-if-exists=.env scripts/discover.js",
+    "mcp:stdio": "node --env-file-if-exists=.env scripts/mcp-stdio.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "@neondatabase/serverless": "^1.0.2",
+    "@upstash/redis": "^1.38.0"
+  }
+}

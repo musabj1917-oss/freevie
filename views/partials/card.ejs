@@ -1,0 +1,19 @@
+<a class="card" href="/title/<%= t.id %>">
+  <div class="card-poster">
+    <% if (t.poster_url) { %>
+      <img src="<%= t.poster_url %>" alt="<%= t.title %> poster" loading="lazy">
+    <% } else { %>
+      <div class="poster-fallback" style="<%= posterStyle(t) %>"><span><%= initials(t.title) %></span></div>
+    <% } %>
+    <div class="card-badges">
+      <span class="badge badge-type"><%= t.type === 'tv' ? 'TV' : 'Movie' %></span>
+      <% if (t.rating !== null && t.rating !== undefined) { %>
+        <span class="badge badge-rating">★ <%= ratingText(t) %></span>
+      <% } %>
+    </div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><%= t.title %></h3>
+    <p class="card-meta"><%= yearText(t) %><% if (t.genres) { %> · <%= t.genres.split(',')[0].trim() %><% } %></p>
+  </div>
+</a>

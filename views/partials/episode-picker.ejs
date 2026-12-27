@@ -1,0 +1,78 @@
+<%
+  var pickerSeason = Math.max(1, Number(season) || 1);
+  var pickerEpisode = Math.max(1, Number(episode) || 1);
+  var pickerSeasons = Math.max(1, Number(title.seasons) || 1);
+  var pickerInitialSeason = Math.min(pickerSeason, pickerSeasons);
+  var pickerEpisodeCounts = episodeCounts(title);
+  var pickerInitialMax = pickerEpisodeCounts[pickerInitialSeason - 1] || 12;
+  var pickerInitialEpisode = Math.min(pickerEpisode, pickerInitialMax);
+  var pickerLabel = typeof pickerLabel !== 'undefined' ? pickerLabel : 'Play';
+  var pick2 = function (n) { return String(n).padStart(2, '0'); };
+%>
+<form
+  class="episode-picker"
+  method="get"
+  action="/watch/tv/<%= title.id %>"
+  data-episode-picker
+  data-seasons="<%= pickerSeasons %>"
+  data-season-episodes="<%= pickerEpisodeCounts.join(',') %>"
+  data-picker-label="<%= pickerLabel %>"
+>
+  <div class="episode-picker-head">
+    <div class="episode-readout" aria-label="Selected episode">
+      <span class="episode-badge" data-season-badge><em>S</em><b data-season-badge-value><%= pick2(pickerInitialSeason) %></b></span>
+      <span class="episode-dot" aria-hidden="true">·</span>
+      <span class="episode-badge" data-episode-badge><em>E</em><b data-episode-badge-value><%= pick2(pickerInitialEpisode) %></b></span>
+    </div>
+    <button class="sfx-toggle" type="button" data-sfx-toggle aria-pressed="true" title="Toggle interface sounds">
+      <span class="sfx-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span data-sfx-label>SFX on</span>
+    </button>
+  </div>
+
+  <div class="slider-row">
+    <label for="season-slider-<%= title.id %>">Season</label>
+    <div class="slider-track">
+      <input
+        id="season-slider-<%= title.id %>"
+        class="ep-slider"
+        type="range"
+        name="season"
+        min="1"
+        max="<%= pickerSeasons %>"
+        step="1"
+        value="<%= pickerInitialSeason %>"
+        data-season-slider
+      >
+      <div class="slider-ticks" data-season-ticks aria-hidden="true"></div>
+    </div>
+    <output class="slider-value" for="season-slider-<%= title.id %>" data-season-value><%= pickerInitialSeason %></output>
+  </div>
+
+  <div class="slider-row">
+    <label for="episode-slider-<%= title.id %>">Episode</label>
+    <div class="slider-track">
+      <input
+        id="episode-slider-<%= title.id %>"
+        class="ep-slider"
+        type="range"
+        name="episode"
+        min="1"
+        max="<%= pickerInitialMax %>"
+        step="1"
+        value="<%= pickerInitialEpisode %>"
+        data-episode-slider
+      >
+      <div class="slider-ticks" data-episode-ticks aria-hidden="true"></div>
+    </div>
+    <output class="slider-value" for="episode-slider-<%= title.id %>" data-episode-value><%= pickerInitialEpisode %></output>
+  </div>
+
+  <div class="episode-picker-foot">
+    <button class="btn btn-primary" type="submit" data-picker-submit>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <span data-picker-submit-label><%= pickerLabel %> S<%= pick2(pickerInitialSeason) %> E<%= pick2(pickerInitialEpisode) %></span>
+    </button>
+    <span class="episode-hint">Drag the sliders to choose a season and episode.</span>
+  </div>
+</form>

@@ -1,0 +1,12 @@
+<nav class="admin-nav" aria-label="Admin sections">
+  <a href="/admin" class="<%= currentPath === '/admin' ? 'active' : '' %>">Dashboard</a>
+  <a href="/admin/titles" class="<%= currentPath === '/admin/titles' || (currentPath.startsWith('/admin/titles/') && currentPath !== '/admin/titles/new') ? 'active' : '' %>">Library</a>
+  <a href="/admin/titles/new" class="<%= currentPath === '/admin/titles/new' ? 'active' : '' %>">Add title</a>
+  <a href="/admin/import" class="<%= currentPath.startsWith('/admin/import') ? 'active' : '' %>">Import</a>
+  <a href="/admin/settings" class="<%= currentPath.startsWith('/admin/settings') ? 'active' : '' %>">Settings</a>
+  <span class="admin-nav-spacer"></span>
+  <a href="/" target="_blank" rel="noopener">View site ↗</a>
+  <form method="post" action="/admin/logout" class="inline-form">
+    <button class="link-button" type="submit">Log out</button>
+  </form>
+</nav>

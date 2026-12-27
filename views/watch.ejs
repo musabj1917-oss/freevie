@@ -1,0 +1,62 @@
+<%- include('partials/header') %>
+
+<% var displayTitle = title.title + (title.type === 'tv' ? ` · S${season} E${episode}` : ''); %>
+<section class="watch-page">
+  <div class="container watch-wrap">
+    <div class="watch-top">
+      <a class="back-link" href="/title/<%= title.id %>">← <%= title.title %></a>
+      <span class="watch-meta">
+        <%= typeLabel(title.type) %><% if (title.year) { %> · <%= title.year %><% } %><% if (title.rating !== null && title.rating !== undefined) { %> · ★ <%= ratingText(title) %><% } %>
+      </span>
+    </div>
+
+    <% if (playerUrl) { %>
+      <div class="player-shell">
+        <iframe
+          class="player-frame"
+          src="<%= playerUrl %>"
+          title="<%= displayTitle %> player"
+          allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
+          allowfullscreen
+          referrerpolicy="origin"
+        ></iframe>
+      </div>
+
+      <div class="watch-caption">
+        <div>
+          <h1><%= title.title %></h1>
+          <p><%= title.type === 'tv' ? `Season ${season}, Episode ${episode}` : 'Feature film' %></p>
+        </div>
+        <div class="watch-actions">
+          <a class="btn btn-ghost btn-sm" href="/title/<%= title.id %>">Title details</a>
+          <a class="btn btn-ghost btn-sm" href="/browse">Keep browsing</a>
+        </div>
+      </div>
+
+      <% if (title.type === 'tv') { %>
+        <div class="episode-jump">
+          <%- include('partials/episode-picker', { title: title, season: season, episode: episode, pickerLabel: 'Watch' }) %>
+        </div>
+      <% } %>
+    <% } else { %>
+      <div class="player-empty">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m10 9 5 3-5 3z"/></svg>
+        </div>
+        <h1>Player not configured</h1>
+        <p>
+          The player is ready, but no embed URL template has been set for
+          <%= title.type === 'tv' ? 'TV shows' : 'movies' %> yet.
+        </p>
+        <% if (isAdmin) { %>
+          <a class="btn btn-primary" href="/admin/settings">Open player settings</a>
+        <% } else { %>
+          <p class="muted">An administrator needs to add an embed URL template in the admin settings.</p>
+        <% } %>
+        <a class="back-link" href="/title/<%= title.id %>">← Back to title</a>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

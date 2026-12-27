@@ -1,0 +1,12 @@
+<% if (flash.error) { %>
+  <div class="alert alert-error" role="alert"><%= flash.error %></div>
+<% } %>
+<% if (flash.saved) { %>
+  <div class="alert alert-success" role="status">Changes saved.</div>
+<% } %>
+<% if (flash.imported) { %>
+  <div class="alert alert-success" role="status">Title imported into the library.</div>
+<% } %>
+<% if (flash.deleted) { %>
+  <div class="alert alert-success" role="status">Title deleted.</div>
+<% } %>

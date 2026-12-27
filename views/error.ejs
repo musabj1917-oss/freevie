@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+
+<section class="error-page">
+  <div class="container error-inner">
+    <span class="error-code"><%= status %></span>
+    <h1><%= status === 404 ? 'Lost in the credits' : 'Something went wrong' %></h1>
+    <p><%= message %></p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/">Back to home</a>
+      <a class="btn btn-ghost" href="/browse">Browse titles</a>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

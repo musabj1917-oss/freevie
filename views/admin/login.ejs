@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+
+<section class="login-page">
+  <div class="login-card">
+    <div class="login-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H5v12h14V10h-2V7a5 5 0 0 0-5-5zm-3 5a3 3 0 1 1 6 0v3H9V7z"/></svg>
+    </div>
+    <span class="eyebrow">Restricted area</span>
+    <h1>Admin login</h1>
+    <p class="muted">Sign in to manage the library, player embeds and site settings.</p>
+
+    <% if (flash.error) { %>
+      <div class="alert alert-error" role="alert"><%= flash.error %></div>
+    <% } %>
+
+    <form method="post" action="/admin/login" class="stack-form">
+      <input type="hidden" name="next" value="<%= nextPath %>">
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required autofocus autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+    </form>
+
+    <% if (usesDefaultPassword) { %>
+      <p class="login-hint">Using the default password <code>admin123</code>. Set the <code>ADMIN_PASSWORD</code> environment variable to change it.</p>
+    <% } %>
+
+    <a class="back-link" href="/">← Back to site</a>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

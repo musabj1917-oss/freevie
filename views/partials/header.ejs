@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= pageTitle ? `${pageTitle} · ${siteName}` : `${siteName} — ${tagline}` %></title>
+  <meta name="description" content="<%= tagline %>">
+  <meta name="theme-color" content="#07070c">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>:root { --accent: <%= accent %>; }</style>
+</head>
+<body class="<%= bodyClass %>">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="<%= siteName %> home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </span>
+      <span class="brand-name"><%= siteName %></span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">Home</a>
+      <a href="/browse?type=movie" class="<%= currentPath === '/browse' && query.type === 'movie' ? 'active' : '' %>">Movies</a>
+      <a href="/browse?type=tv" class="<%= currentPath === '/browse' && query.type === 'tv' ? 'active' : '' %>">TV Shows</a>
+      <a href="/browse" class="<%= currentPath === '/browse' && !query.type ? 'active' : '' %>">Browse</a>
+    </nav>
+    <div class="header-actions">
+      <form class="search-form" action="/browse" method="get" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input type="search" name="q" value="<%= searchValue %>" placeholder="Search titles..." aria-label="Search titles" autocomplete="off">
+      </form>
+      <a class="icon-link" href="<%= isAdmin ? '/admin' : '/admin/login' %>" title="<%= isAdmin ? 'Admin panel' : 'Admin login' %>" aria-label="Admin">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H5v12h14V10h-2V7a5 5 0 0 0-5-5zm-3 5a3 3 0 1 1 6 0v3H9V7z"/></svg>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">

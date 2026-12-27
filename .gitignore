@@ -1,0 +1,12 @@
+node_modules/
+mobile/node_modules/
+data/
+dist/
+mobile/dist/
+mobile/.expo/
+.vercel/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store

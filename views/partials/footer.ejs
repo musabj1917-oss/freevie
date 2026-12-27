@@ -1,0 +1,16 @@
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </span>
+      <span><%= siteName %></span>
+    </div>
+    <p class="footer-note"><%= tagline %></p>
+    <p class="footer-meta">© <%= new Date().getFullYear() %> <%= siteName %> · <a href="<%= isAdmin ? '/admin' : '/admin/login' %>">Admin</a></p>
+  </div>
+</footer>
+<script src="/js/app.js" defer></script>
+</body>
+</html>

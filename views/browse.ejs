@@ -1,0 +1,82 @@
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <div class="container">
+    <span class="eyebrow">Explore the library</span>
+    <h1><%= heading || `Results for “${q}”` %></h1>
+    <p class="page-sub"><%= total %> title<%= total === 1 ? '' : 's' %> found<% if (q) { %> for “<%= q %>”<% } %></p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <form class="filters" method="get" action="/browse" role="search">
+      <div class="filter-field filter-search">
+        <label for="browse-q">Search</label>
+        <input id="browse-q" type="search" name="q" value="<%= q %>" placeholder="Title, genre or external id">
+      </div>
+      <div class="filter-field">
+        <label for="browse-type">Type</label>
+        <select id="browse-type" name="type" data-autosubmit>
+          <option value="all" <%= type === 'all' ? 'selected' : '' %>>All</option>
+          <option value="movie" <%= type === 'movie' ? 'selected' : '' %>>Movies</option>
+          <option value="tv" <%= type === 'tv' ? 'selected' : '' %>>TV Shows</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="browse-genre">Genre</label>
+        <select id="browse-genre" name="genre" data-autosubmit>
+          <option value="">All genres</option>
+          <% genres.forEach(function (g) { %>
+            <option value="<%= g %>" <%= genre.toLowerCase() === g.toLowerCase() ? 'selected' : '' %>><%= g %></option>
+          <% }); %>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="browse-sort">Sort by</label>
+        <select id="browse-sort" name="sort" data-autosubmit>
+          <option value="rating" <%= sort === 'rating' ? 'selected' : '' %>>Top rated</option>
+          <option value="newest" <%= sort === 'newest' ? 'selected' : '' %>>Recently added</option>
+          <option value="year" <%= sort === 'year' ? 'selected' : '' %>>Newest release</option>
+          <option value="title" <%= sort === 'title' ? 'selected' : '' %>>A–Z</option>
+        </select>
+      </div>
+      <button class="btn btn-primary filter-submit" type="submit">Apply filters</button>
+    </form>
+
+    <% if (items.length) { %>
+      <div class="grid grid--browse">
+        <% items.forEach(function (t) { %>
+          <%- include('partials/card', { t: t }) %>
+        <% }); %>
+      </div>
+
+      <% if (pages > 1) { %>
+      <nav class="pagination" aria-label="Pagination">
+        <% if (page > 1) { %>
+          <a class="page-btn" href="/browse<%= buildQuery({ page: page - 1 }) %>">← Previous</a>
+        <% } else { %>
+          <span class="page-btn disabled">← Previous</span>
+        <% } %>
+        <span class="page-info">Page <%= page %> of <%= pages %></span>
+        <% if (page < pages) { %>
+          <a class="page-btn" href="/browse<%= buildQuery({ page: page + 1 }) %>">Next →</a>
+        <% } else { %>
+          <span class="page-btn disabled">Next →</span>
+        <% } %>
+      </nav>
+      <% } %>
+    <% } else { %>
+      <div class="empty-state">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        </div>
+        <h2>No titles found</h2>
+        <p>Try a different search term or clear the filters to see everything in the library.</p>
+        <a class="btn btn-ghost" href="/browse">Clear filters</a>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

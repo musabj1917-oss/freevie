@@ -1,0 +1,104 @@
+<%- include('../partials/header') %>
+
+<section class="admin-page">
+  <div class="container container--narrow">
+    <%- include('../partials/admin-nav') %>
+    <%- include('../partials/flash') %>
+
+    <div class="admin-head">
+      <div>
+        <span class="eyebrow">Configuration</span>
+        <h1>Settings</h1>
+        <p class="muted">Branding, player embeds and imports.</p>
+      </div>
+    </div>
+
+    <% if (errors.length) { %>
+      <div class="alert alert-error" role="alert">
+        <strong>Please fix the following:</strong>
+        <ul class="error-list">
+          <% errors.forEach(function (error) { %>
+            <li><%= error %></li>
+          <% }); %>
+        </ul>
+      </div>
+    <% } %>
+
+    <form method="post" action="/admin/settings" class="settings-form">
+      <div class="panel form-panel">
+        <div class="panel-head">
+          <h2>Branding</h2>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="site_name">Site name</label>
+            <input id="site_name" name="site_name" type="text" value="<%= form.site_name %>" required maxlength="60">
+          </div>
+          <div class="field">
+            <label for="accent">Accent color</label>
+            <div class="color-field">
+              <span class="color-swatch" data-accent-preview style="background:<%= form.accent %>"></span>
+              <input id="accent" name="accent" type="text" value="<%= form.accent %>" required maxlength="9" pattern="#[0-9A-Fa-f]{3,8}" data-accent-input>
+            </div>
+            <p class="field-hint">Default <code>#ffffff</code> keeps the black &amp; white look. Pick a light color if customizing.</p>
+          </div>
+          <div class="field field-wide">
+            <label for="site_tagline">Tagline</label>
+            <input id="site_tagline" name="site_tagline" type="text" value="<%= form.site_tagline %>" maxlength="160">
+          </div>
+        </div>
+      </div>
+
+      <div class="panel form-panel">
+        <div class="panel-head">
+          <h2>Player embeds</h2>
+        </div>
+        <p class="panel-note">
+          Point each template at your embed provider. Placeholders are replaced with URL-encoded values:
+          <code>{id}</code> (the title's external ID), <code>{season}</code> and <code>{episode}</code>.
+          Leave a field empty to show a “not configured” notice for that type.
+        </p>
+        <div class="form-grid">
+          <div class="field field-wide">
+            <label for="movie_embed_template">Movie embed URL template</label>
+            <input id="movie_embed_template" name="movie_embed_template" type="text" value="<%= form.movie_embed_template %>" placeholder="https://your-provider.example/embed/movie/{id}" spellcheck="false" autocomplete="off">
+            <p class="field-hint">Example pattern: <code>https://provider.tld/embed/movie/{id}</code></p>
+          </div>
+          <div class="field field-wide">
+            <label for="tv_embed_template">TV embed URL template</label>
+            <input id="tv_embed_template" name="tv_embed_template" type="text" value="<%= form.tv_embed_template %>" placeholder="https://your-provider.example/embed/tv/{id}/{season}/{episode}" spellcheck="false" autocomplete="off">
+            <p class="field-hint">Supports <code>{id}</code>, <code>{season}</code> and <code>{episode}</code>. Leave empty to auto-derive from the movie template when it contains <code>/movie/{id}</code>.</p>
+          </div>
+          <div class="field field-wide">
+            <label for="embed_query">Extra player query string <span class="hint">optional</span></label>
+            <input id="embed_query" name="embed_query" type="text" value="<%= form.embed_query %>" placeholder="autoplay=1&amp;color=ffffff" spellcheck="false" autocomplete="off">
+            <p class="field-hint">Appended to both movie and TV player URLs. No leading <code>?</code> needed.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel form-panel">
+        <div class="panel-head">
+          <h2>TMDB import</h2>
+        </div>
+        <p class="panel-note">
+          Optional. A TMDB API key lets you search TMDB and import metadata, posters and backdrops from the Import page.
+        </p>
+        <div class="form-grid">
+          <div class="field field-wide">
+            <label for="tmdb_api_key">TMDB API key</label>
+            <input id="tmdb_api_key" name="tmdb_api_key" type="password" value="<%= form.tmdb_api_key %>" maxlength="120" autocomplete="off" spellcheck="false">
+            <p class="field-hint">Stored locally in the app database. Leave empty to disable imports.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">Save settings</button>
+        <a class="btn btn-ghost" href="/admin">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

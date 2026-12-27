@@ -1,0 +1,93 @@
+<%- include('partials/header') %>
+
+<% if (hero) { %>
+<section class="hero">
+  <% if (hero.backdrop_url) { %>
+    <div class="hero-bg" style="background-image:url(&quot;<%= hero.backdrop_url %>&quot;)"></div>
+  <% } else if (hero.poster_url) { %>
+    <div class="hero-bg hero-bg--poster" style="background-image:url(&quot;<%= hero.poster_url %>&quot;)"></div>
+  <% } else { %>
+    <div class="hero-bg hero-bg--fallback" style="<%= posterStyle(hero) %>"></div>
+  <% } %>
+  <div class="hero-shade"></div>
+  <div class="container hero-content">
+    <span class="eyebrow">Featured title</span>
+    <h1 class="hero-title"><%= hero.title %></h1>
+    <div class="meta-row">
+      <span class="pill pill-accent"><%= typeLabel(hero.type) %></span>
+      <span class="meta-item"><%= yearText(hero) %></span>
+      <% if (hero.rating !== null && hero.rating !== undefined) { %>
+        <span class="meta-item rating">★ <%= ratingText(hero) %></span>
+      <% } %>
+      <% genreList(hero).slice(0, 3).forEach(function (genre) { %>
+        <span class="meta-item"><%= genre %></span>
+      <% }); %>
+    </div>
+    <% if (hero.overview) { %>
+      <p class="hero-overview"><%= excerpt(hero.overview, 240) %></p>
+    <% } %>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="<%= watchBase(hero) %>">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Play now
+      </a>
+      <a class="btn btn-ghost" href="/title/<%= hero.id %>">More info</a>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (movies.length) { %>
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Top rated</span>
+        <h2>Popular movies</h2>
+      </div>
+      <a class="see-all" href="/browse?type=movie">See all →</a>
+    </div>
+    <div class="grid">
+      <% movies.forEach(function (t) { %>
+        <%- include('partials/card', { t: t }) %>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (shows.length) { %>
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Binge-worthy</span>
+        <h2>TV shows</h2>
+      </div>
+      <a class="see-all" href="/browse?type=tv">See all →</a>
+    </div>
+    <div class="grid">
+      <% shows.forEach(function (t) { %>
+        <%- include('partials/card', { t: t }) %>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (!movies.length && !shows.length) { %>
+<section class="section">
+  <div class="container">
+    <div class="empty-state">
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m10 9 5 3-5 3z"/></svg>
+      </div>
+      <h2>The library is empty</h2>
+      <p>Add a few titles from the admin panel to get started.</p>
+      <a class="btn btn-primary" href="/admin">Open admin panel</a>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/footer') %>
